@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>River Ride – Privacy Policy</title>
+<style>
+:root{--bg:#f2f3f7;--card:#fff;--text:#15171d;--muted:#6a6f7e;--accent:#0891b2;--border:#e1e4eb}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1116;--card:#181b22;--text:#eceef3;--muted:#9298a8;--accent:#29d3ff;--border:#2a2f3a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px 20px}
+h1{font-size:24px;margin:0 0 4px}
+h2{font-size:17px;margin:22px 0 6px}
+p,li{margin:6px 0}
+.muted{color:var(--muted);font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+nav button{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer}
+nav button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-l]{display:none}
+[data-l].on{display:block}
+</style>
+</head>
+<body>
+<main>
+<nav id="langs"></nav>
+<div class="card">
+
+<section data-l="tr">
+<h1>Gizlilik Politikası</h1>
+<p class="muted">Kanyon Şahini (River Ride) · Turquoise Studio Apps · Son güncelleme: 23 Aralık 2026</p>
+<p>Kanyon Şahini, nehir üzerinde uçak kullandığınız bir oyundur. Kişisel verilerinizi toplamaz, satmaz ve hiçbir sunucumuza göndermez. Oyunun internet izni yoktur.</p>
+<h2>Saklanan veriler</h2>
+<ul>
+<li>Yalnızca oyun ilerlemeniz (altın, rekor, görevler, uçaklar ve ses ayarı) cihazınızda saklanır.</li>
+<li>Android yedeklemesi açıksa bu kayıt, telefonunuzun yedeğiyle birlikte kendi Google hesabınıza yedeklenebilir. Bu yedeğe biz erişemeyiz.</li>
+<li>Oyunda hesap, reklam, satın alma, analiz ya da takip aracı yoktur.</li>
+</ul>
+<h2>İzinler</h2>
+<p>Oyun yalnızca titreşim iznini kullanır.</p>
+<h2>Verilerin silinmesi</h2>
+<p>Oyunu kaldırdığınızda ya da Android ayarlarından verilerini temizlediğinizde kaydınız cihazınızdan silinir.</p>
+<h2>Çocuklar</h2>
+<p>Oyun hiç kimseden, çocuklar dahil, kişisel veri toplamaz.</p>
+<h2>İletişim</h2>
+<p>Sorularınızı Google Play'deki oyun sayfasında bulunan geliştirici e-posta adresine gönderebilirsiniz.</p>
+</section>
+
+<section data-l="en">
+<h1>Privacy Policy</h1>
+<p class="muted">River Ride (Kanyon Şahini) · Turquoise Studio Apps · Last updated: 23 December 2026</p>
+<p>River Ride is a game in which you fly a plane along a river. It does not collect, sell or send your personal data to any server of ours. The game has no internet permission.</p>
+<h2>Data stored</h2>
+<ul>
+<li>Only your game progress (gold, best score, missions, planes and the sound setting) is stored on your device.</li>
+<li>If Android backup is on, this save may be backed up to your own Google account together with your phone. We cannot access that backup.</li>
+<li>The game has no account, ads, purchases, analytics or tracking tools.</li>
+</ul>
+<h2>Permissions</h2>
+<p>The game uses only the vibration permission.</p>
+<h2>Deleting data</h2>
+<p>Uninstalling the game, or clearing its data in Android settings, removes your save from your device.</p>
+<h2>Children</h2>
+<p>The game does not collect personal data from anyone, including children.</p>
+<h2>Contact</h2>
+<p>Send questions to the developer email address shown on the game's Google Play page.</p>
+</section>
+
+</div>
+</main>
+<script>
+const L={tr:'Türkçe',en:'English'};
+const nav=document.getElementById('langs');
+function show(l){
+  document.querySelectorAll('[data-l]').forEach(s=>s.classList.toggle('on',s.dataset.l===l));
+  nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===l));
+  document.documentElement.lang=l;document.title=document.querySelector(`[data-l="${l}"] h1`).textContent;
+}
+Object.entries(L).forEach(([k,v])=>{const b=document.createElement('button');b.textContent=v;b.dataset.k=k;b.onclick=()=>{show(k);history.replaceState(null,'','#'+k)};nav.appendChild(b)});
+const want=(location.hash.slice(1)||'').toLowerCase();
+const pick=L[want]?want:((navigator.languages||[navigator.language||'en']).map(x=>String(x).slice(0,2).toLowerCase()).find(x=>L[x])||'en');
+show(pick);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1).toLowerCase();if(L[h])show(h)});
+</script>
+</body>
+</html>
